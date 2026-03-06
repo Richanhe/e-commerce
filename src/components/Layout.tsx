@@ -8,7 +8,7 @@ export default function Layout() {
   const totalItems = useCartStore((state) => state.getTotalItems());
   const { user, signOut } = useAuthStore();
   const navigate = useNavigate();
-  
+
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const userMenuRef = useRef<HTMLDivElement>(null);
 
@@ -38,7 +38,7 @@ export default function Layout() {
             <Link to="/" className="flex items-center gap-2">
               <Store className="h-6 w-6 text-primary-600" />
               <span className="font-bold text-xl tracking-tight text-gray-900">
-                TechStore
+                E-commerce
               </span>
             </Link>
 
@@ -61,7 +61,7 @@ export default function Layout() {
 
               {user ? (
                 <div className="relative" ref={userMenuRef}>
-                  <button 
+                  <button
                     onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
                     className="relative group flex items-center justify-center p-2 text-gray-600 hover:text-primary-600 hover:bg-gray-100 rounded-full transition-colors"
                     aria-expanded={isUserMenuOpen}
@@ -81,7 +81,7 @@ export default function Layout() {
                         </p>
                       </div>
                       <div className="p-2 space-y-1">
-                        <Link 
+                        <Link
                           to="/history"
                           onClick={() => setIsUserMenuOpen(false)}
                           className="w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors flex items-center gap-2 rounded-lg font-medium"
@@ -89,11 +89,11 @@ export default function Layout() {
                           <Package className="h-4 w-4" />
                           Meus Pedidos
                         </Link>
-                        <button 
+                        <button
                           onClick={() => {
                             setIsUserMenuOpen(false);
                             handleSignOut();
-                          }} 
+                          }}
                           className="w-full text-left px-3 py-2 text-sm text-red-600 hover:bg-red-50 hover:text-red-700 transition-colors flex items-center gap-2 rounded-lg font-medium"
                         >
                           <LogOut className="h-4 w-4" />
@@ -124,10 +124,10 @@ export default function Layout() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="flex items-center gap-2">
             <Store className="h-6 w-6 text-primary-400" />
-            <span className="font-bold text-xl">TechStore</span>
+            <span className="font-bold text-xl">E-commerce</span>
           </div>
           <p className="text-gray-400 text-sm">
-            &copy; {new Date().getFullYear()} TechStore. Ambiente de Avaliação.
+            &copy; {new Date().getFullYear()} E-commerce. Ambiente de Avaliação.
           </p>
           <div className="flex items-center gap-2 text-sm text-gray-400">
             <ShieldCheck className="h-4 w-4 text-green-400" />

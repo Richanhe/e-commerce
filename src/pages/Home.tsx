@@ -42,7 +42,7 @@ export default function Home() {
         <div className="mt-6 text-sm text-center w-full bg-white p-4 rounded-lg border border-red-100">
           <p className="font-mono text-gray-700 mb-2">Configure o arquivo <span className="font-bold">.env.local</span> na raiz com:</p>
           <code className="block bg-gray-50 p-2 rounded text-left overflow-x-auto text-xs text-gray-800">
-            VITE_SUPABASE_URL=sua_url<br/>
+            VITE_SUPABASE_URL=sua_url<br />
             VITE_SUPABASE_ANON_KEY=sua_key
           </code>
         </div>
@@ -53,7 +53,7 @@ export default function Home() {
   return (
     <div className="animate-in fade-in duration-500">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 tracking-tight">Novidades em Tech</h1>
+        <h1 className="text-3xl font-bold text-gray-900 tracking-tight">Novidades</h1>
         <p className="text-gray-500 mt-2">Escolha os melhores produtos com o melhor preço.</p>
       </div>
 
