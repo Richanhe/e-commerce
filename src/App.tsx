@@ -2,7 +2,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout';
 import Home from './pages/Home';
 import CartPage from './pages/CartPage';
-import CheckoutFake from './pages/CheckoutFake';
+import Checkout from './pages/Checkout';
 import OrderHistory from './pages/OrderHistory';
 import AuthPage from './pages/AuthPage';
 import ProtectedRoute from './components/ProtectedRoute';
@@ -23,7 +23,7 @@ function App() {
           <Route path="cart" element={<CartPage />} />
           <Route path="auth" element={<AuthPage />} />
           <Route path="checkout" element={
-            <ProtectedRoute><CheckoutFake /></ProtectedRoute>
+            <ProtectedRoute><Checkout /></ProtectedRoute>
           } />
           <Route path="history" element={
             <ProtectedRoute><OrderHistory /></ProtectedRoute>

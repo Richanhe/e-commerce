@@ -4,7 +4,7 @@ import { processCheckout } from '../api/orders';
 import { useNavigate } from 'react-router-dom';
 import { CheckCircle2, ShieldCheck, Loader2 } from 'lucide-react';
 
-export default function CheckoutFake() {
+export default function Checkout() {
   const { items, getTotalPrice, clearCart } = useCartStore();
   const navigate = useNavigate();
 
@@ -56,7 +56,7 @@ export default function CheckoutFake() {
         </div>
         <h2 className="text-3xl font-extrabold text-gray-900 mb-2">Pedido Confirmado!</h2>
         <p className="text-gray-500 mb-6 text-center max-w-sm">
-          Seu pagamento fictício foi aprovado com sucesso e o estoque foi decrementado.
+          Seu pagamento foi aprovado com sucesso! O pedido será entregue.
         </p>
         <p className="text-sm font-medium text-gray-400 mb-8">
           Redirecionando para o histórico de pedidos...
@@ -93,7 +93,7 @@ export default function CheckoutFake() {
               <h3 className="text-lg font-bold text-gray-900">Pagamento</h3>
               <span className="bg-primary-50 text-primary-700 text-xs font-bold px-2 py-1 rounded-full">Simulator</span>
             </div>
-            
+
             <div className="relative">
               <label className="block text-sm font-medium text-gray-700 mb-1">Número do Cartão (Qualquer valor serve)</label>
               <input
