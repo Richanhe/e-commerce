@@ -138,4 +138,4 @@ INSERT INTO products (name, description, price, stock, image_url) VALUES
 ('Bluetooth Mouse', 'Ergonomic wireless mouse with seamless connectivity.', 59.90, 100, 'product-images/mouse.webp'),
 ('Smartphone Gimbal', '3-axis stabilizer for smooth video recording.', 149.00, 15, 'product-images/gimbal.webp'),
 ('4K Monitor 27"', 'Ultra HD monitor with vibrant colors and fast refresh rate.', 349.99, 10, 'product-images/monitor.webp'),
-('Portable Portable Charger', '20,000mAh power bank with fast charging.', 39.99, 200, 'product-images/charger.webp');
+('Portable Charger', '20,000mAh power bank with fast charging.', 39.99, 200, 'product-images/charger.webp');
