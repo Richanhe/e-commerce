@@ -66,9 +66,8 @@ E pronto! Basta acessar a URL disponibilizada (geralmente `http://localhost:5173
 
 ## 🎨 Funcionalidades de Destaque
 
-- **Catálogo de Imagens Vivas**: A listagem de produtos busca descrições e URLs do Banco de Dados em tempo real para compor uma loja atrativa com *Storage Assets* do próprio Supabase.
 - **Carrinho de Compras Persistente**: Usando `localStorage` atráves do Zustand, o estado do carrinho é preservado inclusive após o fechamento da guia. 
-- **Checkout Seguro Simulador**: O passo de finalização executa funções remotas (*RPC*) simulando transações no banco, incluindo regras duras que descontam o equivalente de estoque apenas quando a compra valida com sucesso no PostgreSQL!
+- **Simulador de checkout**: O passo de finalização executa funções remotas (*RPC*) simulando transações no banco, incluindo regras duras que descontam o equivalente de estoque apenas quando a compra valida com sucesso no PostgreSQL!
 - **Modo Escuro (Dark Mode)**: Comutador Lua/Sol fluído de altíssimo contraste via controle `@custom-variant dark` do **Tailwind v4**, trazendo fundos verdes únicos baseados no ecossistema e persistindo a preferência do usuário sem dor de cabeça.
 - **Micro-interações fluidas**: Passar os mouses pelos botões da loja exibe tooltips informativas, notificações do carrinho, entre animações exclusivas como `.hover:scale-105` ou `.active:scale-98` dando mais "peso" físico ao e-commerce de eletrônicos.
 
@@ -80,4 +79,4 @@ E pronto! Basta acessar a URL disponibilizada (geralmente `http://localhost:5173
 * `npm run build` - Transpila TypeScript (`tsc -b`) e cria a *Production-ready Build*.
 * `npm run lint` - Executa a detecção de potenciais descuidos com base nas regras globais do React e JS V9.
 
-Feito com 💚. Divirta-se codando!
+Muito obrigado pela oportunidade de concorrer a esta vaga! Desde já agradeço :)
