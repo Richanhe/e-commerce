@@ -133,12 +133,12 @@ $$;
 
 -- Insert Mock Data
 INSERT INTO products (name, description, price, stock, image_url) VALUES 
-('Fones de Ouvido Sem Fio Pro', 'Fones de ouvido sem fio de alta qualidade com cancelamento de ruído.', 199.99, 50, 'product-images/headfones.webp'),
+('Fones de Ouvido Sem Fio', 'Fones de ouvido sem fio de alta qualidade com cancelamento de ruído.', 199.99, 50, 'product-images/headfones.webp'),
 ('Teclado Mecânico', 'Teclado mecânico RGB com switches táteis.', 129.50, 25, 'product-images/keyboard.webp'),
 ('Mouse Bluetooth', 'Mouse ergonômico sem fio com conectividade perfeita.', 59.90, 100, 'product-images/mouse.webp'),
 ('Gimbal para Smartphone', 'Estabilizador de 3 eixos para gravação de vídeo suave.', 149.00, 15, 'product-images/gimbal.webp'),
 ('Monitor 4K 27"', 'Monitor Ultra HD com cores vibrantes e alta taxa de atualização.', 349.99, 10, 'product-images/monitor.webp'),
 ('Carregador Portátil', 'Power bank de 20.000mAh com carregamento rápido.', 39.99, 200, 'product-images/charger.webp'),
-('Cadeira Ergonômica Pro', 'Cadeira de escritório ergonômica com suporte lombar e ajuste 3D.', 899.00, 12, 'product-images/chair.webp'),
+('Cadeira Ergonômica', 'Cadeira de escritório ergonômica com suporte lombar e ajuste 3D.', 899.00, 12, 'product-images/chair.webp'),
 ('Mochila Tech', 'Mochila inteligente resistente à água com porta USB e zíperes ocultos.', 249.00, 30, 'product-images/backpack.webp'),
 ('Garrafa Térmica Inteligente', 'Garrafa térmica premium em aço inox com display digital de temperatura.', 89.90, 80, 'product-images/thermos.webp')
