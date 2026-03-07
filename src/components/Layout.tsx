@@ -4,6 +4,7 @@ import { ShoppingCart, Store, ShieldCheck, LogOut, User as UserIcon, Package, Su
 import { useCartStore } from '../store/cartStore';
 import { useAuthStore } from '../store/authStore';
 import { useThemeStore } from '../store/themeStore';
+import { Toaster } from 'sonner';
 
 export default function Layout() {
   const totalItems = useCartStore((state) => state.getTotalItems());
@@ -130,6 +131,8 @@ export default function Layout() {
       <main className="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <Outlet />
       </main>
+
+      <Toaster position="bottom-right" richColors theme={theme as any} />
 
       {/* Footer */}
       <footer className="bg-surface-dark text-white py-12">

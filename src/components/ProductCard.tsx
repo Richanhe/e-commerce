@@ -2,6 +2,7 @@ import type { Product } from '../types';
 import { useCartStore } from '../store/cartStore';
 import { ShoppingCart } from 'lucide-react';
 import { getProductImageUrl } from '../utils/imageUrl';
+import { toast } from 'sonner';
 
 interface ProductCardProps {
   product: Product;
@@ -54,7 +55,10 @@ export default function ProductCard({ product }: ProductCardProps) {
         </p>
 
         <button
-          onClick={() => addItem(product)}
+          onClick={() => {
+            addItem(product);
+            toast.success(`${product.name} adicionado ao carrinho!`);
+          }}
           disabled={isOutOfStock}
           className={`w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-medium transition-all
             ${
