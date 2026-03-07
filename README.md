@@ -2,7 +2,7 @@
 
 Um projeto de e-commerce moderno desenvolvido como uma Prova de Conceito (POC) para um processo seletivo. O projeto foi construído com as mais recentes tecnologias do ecossistema React, incluindo um design premium, tema claro/escuro com suporte nativo ao Tailwind v4, gerenciamento robusto de estado Global e um backend *serverless* completo hospedado no Supabase.
 
-![Screenshot de capa (Opcional)](#)
+<img width="1892" height="961" alt="image" src="https://github.com/user-attachments/assets/6e0e5767-f05b-45bb-bc59-3feacd855076" />
 
 ---
 
@@ -36,7 +36,7 @@ Siga o passo a passo abaixo para ligar a loja na sua própria máquina e acessar
 
 **1. Clone o repositório:**
 ```bash
-git clone https://github.com/Seu-Usuario/e-commerce.git
+git clone https://github.com/Richanhe/e-commerce.git
 cd e-commerce
 ```
 
