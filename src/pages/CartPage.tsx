@@ -45,13 +45,13 @@ export default function CartPage() {
                   <div className="h-full w-full bg-gray-100 dark:bg-gray-800" />
                 )}
               </div>
-              
+
               <div className="flex-grow min-w-0">
                 <Link to="/" className="font-bold text-lg text-gray-900 dark:text-gray-100 hover:text-primary-600 dark:hover:text-primary-400 transition-colors line-clamp-1">
                   {item.product.name}
                 </Link>
                 <div className="text-sm text-gray-500 dark:text-gray-400 mt-1">R$ {item.product.price.toFixed(2)} unit.</div>
-                
+
                 <div className="flex items-center gap-4 mt-4">
                   <div className="flex items-center bg-gray-50 dark:bg-gray-900/50 rounded-lg p-1 border border-gray-200 dark:border-gray-700">
                     <button
@@ -73,7 +73,7 @@ export default function CartPage() {
                       <Plus className="h-4 w-4" />
                     </button>
                   </div>
-                  
+
                   <button
                     onClick={() => removeItem(item.product.id)}
                     className="text-gray-400 dark:text-gray-500 hover:text-red-500 dark:hover:text-red-400 transition-colors p-2"
@@ -83,7 +83,7 @@ export default function CartPage() {
                   </button>
                 </div>
               </div>
-              
+
               <div className="text-right">
                 <div className="font-bold text-lg text-gray-900 dark:text-gray-100">
                   R$ {(item.quantity * item.product.price).toFixed(2)}
@@ -106,7 +106,7 @@ export default function CartPage() {
         <div className="lg:col-span-4">
           <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6 sticky top-24">
             <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-6">Resumo do Pedido</h3>
-            
+
             <div className="space-y-4 text-sm text-gray-600 dark:text-gray-300 mb-6 font-medium">
               <div className="flex justify-between">
                 <span>Subtotal ({items.reduce((acc, curr) => acc + curr.quantity, 0)} itens)</span>
@@ -128,7 +128,7 @@ export default function CartPage() {
               onClick={() => navigate('/checkout')}
               className="w-full bg-primary-600 text-white flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl font-bold hover:bg-primary-700 dark:hover:bg-primary-500 active:scale-[0.98] transition-all shadow-sm"
             >
-              Ir para Checkout
+              Ir para pagamento
               <ArrowRight className="h-5 w-5" />
             </button>
             <div className="mt-4 text-center">
