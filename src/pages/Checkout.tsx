@@ -3,9 +3,10 @@ import { useCartStore } from '../store/cartStore';
 import { processCheckout } from '../api/orders';
 import { useNavigate } from 'react-router-dom';
 import { CheckCircle2, ShieldCheck, Loader2 } from 'lucide-react';
+import { toast } from 'sonner';
 
 export default function Checkout() {
-  const { items, getTotalPrice, clearCart } = useCartStore();
+  const { items, getTotalPrice, clearCart, removeItem } = useCartStore();
   const navigate = useNavigate();
 
   const [loading, setLoading] = useState(false);
@@ -41,7 +42,38 @@ export default function Checkout() {
       setTimeout(() => navigate('/history'), 3000);
     } catch (err: any) {
       console.error(err);
-      setError(err.message || 'Erro ao processar checkout. Verifique o estoque.');
+      
+      let errorMessage = 'Erro ao processar checkout. Verifique os dados e tente novamente.';
+      
+      if (err.message) {
+        if (err.message.includes('Insufficient stock for product')) {
+          const productIdMatch = err.message.match(/product ([\w-]+)/);
+          if (productIdMatch && productIdMatch[1]) {
+            const productId = productIdMatch[1];
+            const outOfStockProduct = items.find(i => i.product.id === productId)?.product;
+            errorMessage = `Atenção: O produto "${outOfStockProduct?.name || 'selecionado'}" não possui mais estoque suficiente e foi removido do seu carrinho.`;
+            removeItem(productId);
+            toast.error(errorMessage, { duration: 6000 });
+          } else {
+            errorMessage = 'Um ou mais itens do seu carrinho esgotaram durante o processo.';
+            toast.error(errorMessage);
+          }
+        } else if (err.message.includes('Product') && err.message.includes('not found')) {
+           const productIdMatch = err.message.match(/Product ([\w-]+)/);
+           if (productIdMatch && productIdMatch[1]) {
+             const productId = productIdMatch[1];
+             removeItem(productId);
+           }
+           errorMessage = 'Um produto não está mais disponível no catálogo e foi removido do carrinho.';
+           toast.error(errorMessage);
+        } else if (err.message.includes('Invalid quantity')) {
+           errorMessage = 'Quantidade inválida detectada em um dos produtos do carrinho.';
+        } else {
+           errorMessage = err.message;
+        }
+      }
+
+      setError(errorMessage);
     } finally {
       setLoading(false);
     }
