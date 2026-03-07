@@ -2,17 +2,14 @@ import { supabase } from './supabase';
 import type { CartItem, Order } from '../types';
 
 export const processCheckout = async (
-  totalAmount: number,
   items: CartItem[]
 ): Promise<string> => {
   const rpcPayload = items.map(item => ({
     product_id: item.product.id,
     quantity: item.quantity,
-    unit_price: item.product.price,
   }));
 
   const { data, error } = await supabase.rpc('process_checkout', {
-    p_total_amount: totalAmount,
     p_items: rpcPayload,
   });
 

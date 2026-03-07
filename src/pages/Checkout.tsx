@@ -34,7 +34,7 @@ export default function Checkout() {
       await new Promise((resolve) => setTimeout(resolve, 1500));
 
       // Use the RPC to create the order and decrement stock atomically in Supabase
-      await processCheckout(getTotalPrice(), items);
+      await processCheckout(items);
 
       setSuccess(true);
       clearCart();
