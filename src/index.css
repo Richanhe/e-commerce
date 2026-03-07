@@ -11,8 +11,15 @@
   --color-surface-dark: #0f172a;
 }
 
+/* Enable class-based manual dark mode strategy for Tailwind v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @layer base {
   body {
-    @apply bg-gray-50 text-gray-900 antialiased;
+    @apply bg-gray-50 text-gray-900 transition-colors duration-300 antialiased;
+  }
+  
+  .dark body {
+    @apply bg-gray-950 text-gray-100 transition-colors duration-300 antialiased;
   }
 }

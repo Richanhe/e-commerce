@@ -50,19 +50,19 @@ export default function Checkout() {
   if (success) {
     return (
       <div className="flex flex-col items-center justify-center py-20 animate-in zoom-in duration-500">
-        <div className="bg-green-100 p-4 rounded-full mb-6 relative">
-          <div className="absolute inset-0 bg-green-400 rounded-full animate-ping opacity-20"></div>
-          <CheckCircle2 className="h-16 w-16 text-green-600 relative z-10" />
+        <div className="bg-green-100 dark:bg-green-900/20 p-4 rounded-full mb-6 relative">
+          <div className="absolute inset-0 bg-green-400 dark:bg-green-500 rounded-full animate-ping opacity-20"></div>
+          <CheckCircle2 className="h-16 w-16 text-green-600 dark:text-green-400 relative z-10" />
         </div>
-        <h2 className="text-3xl font-extrabold text-gray-900 mb-2">Pedido Confirmado!</h2>
-        <p className="text-gray-500 mb-6 text-center max-w-sm">
+        <h2 className="text-3xl font-extrabold text-gray-900 dark:text-white mb-2">Pedido Confirmado!</h2>
+        <p className="text-gray-500 dark:text-gray-400 mb-6 text-center max-w-sm">
           Seu pagamento foi aprovado com sucesso! O pedido será entregue.
         </p>
-        <p className="text-sm font-medium text-gray-400 mb-8">
+        <p className="text-sm font-medium text-gray-400 dark:text-gray-500 mb-8">
           Redirecionando para o histórico de pedidos...
         </p>
-        <div className="h-1.5 w-48 bg-gray-100 rounded-full overflow-hidden">
-          <div className="h-full bg-green-500 animate-pulse w-full"></div>
+        <div className="h-1.5 w-48 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
+          <div className="h-full bg-green-500 dark:bg-green-400 animate-pulse w-full"></div>
         </div>
       </div>
     );
@@ -76,13 +76,13 @@ export default function Checkout() {
   return (
     <div className="max-w-3xl mx-auto animate-in fade-in duration-500">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 tracking-tight">Finalizar Compra</h1>
-        <p className="text-gray-500 mt-2">Preencha os dados (fakes) para simular a transação.</p>
+        <h1 className="text-3xl font-bold text-gray-900 dark:text-white tracking-tight">Finalizar Compra</h1>
+        <p className="text-gray-500 dark:text-gray-400 mt-2">Preencha os dados (fakes) para simular a transação.</p>
       </div>
 
-      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8">
+      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6 md:p-8">
         {error && (
-          <div className="mb-6 p-4 bg-red-50 border border-red-200 text-red-700 rounded-xl font-medium text-sm">
+          <div className="mb-6 p-4 bg-red-50 dark:bg-red-900/10 border border-red-200 dark:border-red-800/50 text-red-700 dark:text-red-400 rounded-xl font-medium text-sm">
             {error}
           </div>
         )}
@@ -90,18 +90,18 @@ export default function Checkout() {
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="space-y-4">
             <div className="flex items-center gap-2 mb-2">
-              <h3 className="text-lg font-bold text-gray-900">Pagamento</h3>
-              <span className="bg-primary-50 text-primary-700 text-xs font-bold px-2 py-1 rounded-full">Simulator</span>
+              <h3 className="text-lg font-bold text-gray-900 dark:text-white">Pagamento</h3>
+              <span className="bg-primary-50 dark:bg-primary-900/40 text-primary-700 dark:text-primary-400 text-xs font-bold px-2 py-1 rounded-full">Simulator</span>
             </div>
 
             <div className="relative">
-              <label className="block text-sm font-medium text-gray-700 mb-1">Número do Cartão (Qualquer valor serve)</label>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Número do Cartão (Qualquer valor serve)</label>
               <input
                 type="text"
                 name="cardNumber"
                 required
                 placeholder="0000 0000 0000 0000"
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all"
+                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all placeholder-gray-400 dark:placeholder-gray-600"
                 value={formData.cardNumber}
                 onChange={handleChange}
                 disabled={loading}
@@ -109,26 +109,26 @@ export default function Checkout() {
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Validade</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Validade</label>
                 <input
                   type="text"
                   name="expiry"
                   required
                   placeholder="MM/AA"
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all"
+                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all placeholder-gray-400 dark:placeholder-gray-600"
                   value={formData.expiry}
                   onChange={handleChange}
                   disabled={loading}
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">CVV</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">CVV</label>
                 <input
                   type="text"
                   name="cvv"
                   required
                   placeholder="123"
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all"
+                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all placeholder-gray-400 dark:placeholder-gray-600"
                   value={formData.cvv}
                   onChange={handleChange}
                   disabled={loading}
@@ -137,10 +137,10 @@ export default function Checkout() {
             </div>
           </div>
 
-          <div className="pt-6 border-t border-gray-100 bg-gray-50 -mx-6 -mb-6 p-6 mt-8 rounded-b-2xl">
+          <div className="pt-6 border-t border-gray-100 dark:border-gray-700/50 bg-gray-50 dark:bg-gray-800/30 -mx-6 -mb-6 p-6 mt-8 rounded-b-2xl">
             <div className="flex justify-between items-center mb-6">
-              <span className="text-gray-600 font-medium">Total a Pagar</span>
-              <span className="text-2xl font-extrabold text-primary-600">
+              <span className="text-gray-600 dark:text-gray-400 font-medium">Total a Pagar</span>
+              <span className="text-2xl font-extrabold text-primary-600 dark:text-primary-400">
                 R$ {getTotalPrice().toFixed(2)}
               </span>
             </div>
@@ -148,7 +148,7 @@ export default function Checkout() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-primary-600 text-white flex items-center justify-center gap-2 py-4 px-4 rounded-xl font-bold hover:bg-primary-700 active:scale-[0.98] transition-all shadow-md disabled:opacity-70 disabled:cursor-not-allowed"
+              className="w-full bg-primary-600 text-white flex items-center justify-center gap-2 py-4 px-4 rounded-xl font-bold hover:bg-primary-700 dark:hover:bg-primary-500 active:scale-[0.98] transition-all shadow-md disabled:opacity-70 disabled:cursor-not-allowed"
             >
               {loading ? (
                 <>
@@ -162,7 +162,7 @@ export default function Checkout() {
                 </>
               )}
             </button>
-            <p className="text-center text-xs text-gray-400 mt-4 flex items-center justify-center gap-1">
+            <p className="text-center text-xs text-gray-400 dark:text-gray-500 mt-4 flex items-center justify-center gap-1">
               <ShieldCheck className="h-3 w-3" />
               Esta é uma simulação segura. Nenhum valor será cobrado.
             </p>
