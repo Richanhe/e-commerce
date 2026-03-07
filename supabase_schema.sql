@@ -140,8 +140,5 @@ INSERT INTO products (name, description, price, stock, image_url) VALUES
 ('4K Monitor 27"', 'Ultra HD monitor with vibrant colors and fast refresh rate.', 349.99, 10, 'product-images/monitor.webp'),
 ('Portable Charger', '20,000mAh power bank with fast charging.', 39.99, 200, 'product-images/charger.webp'),
 ('Ergonomic Chair Pro', 'Cadeira de escritório ergonômica com suporte lombar e ajuste 3D.', 899.00, 12, 'product-images/chair.webp'),
-('Smart Desk Lamp', 'Luminária LED minimalista com controle de temperatura de cor.', 129.90, 45, 'product-images/lamp.webp'),
 ('Tech Backpack', 'Mochila inteligente resistente à água com porta USB e zíperes ocultos.', 249.00, 30, 'product-images/backpack.webp'),
 ('Smart Thermos', 'Garrafa térmica premium em aço inox com display digital de temperatura.', 89.90, 80, 'product-images/thermos.webp'),
-('Leather Organizer', 'Organizador de couro legítimo para cabos, carregadores e pequenos acessórios.', 45.00, 150, 'product-images/organizer.webp'),
-('Monitor Arm', 'Suporte articulado a gás de alumínio para monitor, ergonomia perfeita.', 199.90, 20, 'product-images/monitor_arm.webp');
