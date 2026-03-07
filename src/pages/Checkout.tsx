@@ -20,7 +20,26 @@ export default function Checkout() {
   });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    let { name, value } = e.target;
+
+    if (name === 'cardNumber') {
+      // Remove tudo que não é número e limita a 16 dígitos
+      value = value.replace(/\D/g, '').substring(0, 16);
+      // Insere um espaço a cada 4 números
+      value = value.replace(/(\d{4})(?=\d)/g, '$1 ');
+    } else if (name === 'expiry') {
+      // Remove tudo que não é número e limita a 4 dígitos (M/Y)
+      value = value.replace(/\D/g, '').substring(0, 4);
+      // Coloca a barra depois do mês
+      if (value.length >= 3) {
+        value = `${value.substring(0, 2)}/${value.substring(2)}`;
+      }
+    } else if (name === 'cvv') {
+      // Remove tudo que não é número e limita a 3 dígitos
+      value = value.replace(/\D/g, '').substring(0, 3);
+    }
+
+    setFormData({ ...formData, [name]: value });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -132,6 +151,7 @@ export default function Checkout() {
                 type="text"
                 name="cardNumber"
                 required
+                maxLength={19}
                 placeholder="0000 0000 0000 0000"
                 className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all placeholder-gray-400 dark:placeholder-gray-600"
                 value={formData.cardNumber}
@@ -146,6 +166,7 @@ export default function Checkout() {
                   type="text"
                   name="expiry"
                   required
+                  maxLength={5}
                   placeholder="MM/AA"
                   className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all placeholder-gray-400 dark:placeholder-gray-600"
                   value={formData.expiry}
@@ -159,6 +180,7 @@ export default function Checkout() {
                   type="text"
                   name="cvv"
                   required
+                  maxLength={3}
                   placeholder="123"
                   className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all placeholder-gray-400 dark:placeholder-gray-600"
                   value={formData.cvv}
