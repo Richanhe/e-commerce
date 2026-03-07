@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { getProducts } from '../api/products';
 import type { Product } from '../types';
 import ProductCard from '../components/ProductCard';
-import { Loader2, AlertCircle } from 'lucide-react';
+import { Loader2, AlertCircle, TrendingUp, Sparkles } from 'lucide-react';
 
 export default function Home() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -51,10 +51,38 @@ export default function Home() {
   }
 
   return (
-    <div className="animate-in fade-in duration-500">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 tracking-tight">Novidades</h1>
-        <p className="text-gray-500 mt-2">Escolha os melhores produtos com o melhor preço.</p>
+    <div className="animate-in fade-in duration-500 pb-12">
+      {/* Hero Section */}
+      <div className="relative bg-gradient-to-r from-gray-900 to-gray-800 rounded-3xl overflow-hidden mb-12 shadow-2xl">
+        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070&auto=format&fit=crop')] opacity-20 bg-cover bg-center mix-blend-overlay"></div>
+        <div className="relative px-8 py-16 md:py-24 max-w-4xl">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-500/20 text-primary-100 font-medium text-sm mb-6 border border-primary-500/30 backdrop-blur-sm">
+            <Sparkles className="h-4 w-4" />
+            <span>Nova Coleção Tech & Lifestyle</span>
+          </div>
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight mb-6 leading-tight">
+            Eleve seu ambiente para <br className="hidden sm:block" />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-primary-600">o próximo nível.</span>
+          </h1>
+          <p className="text-lg md:text-xl text-gray-300 max-w-2xl mb-8 font-medium">
+            Descubra os melhores equipamentos de tecnologia, acessórios premium e itens essenciais para o seu dia a dia profissional e pessoal.
+          </p>
+          <button
+            onClick={() => window.scrollTo({ top: 500, behavior: 'smooth' })}
+            className="bg-primary-600 text-white px-8 py-3.5 rounded-xl font-bold hover:bg-primary-500 transition-colors shadow-lg hover:shadow-primary-500/30"
+          >
+            Explorar Produtos
+          </button>
+        </div>
+      </div>
+
+      <div className="mb-8 flex items-center justify-between">
+        <div>
+          <h2 className="text-2xl font-bold text-gray-900 tracking-tight flex items-center gap-2">
+            Em Destaque <TrendingUp className="h-6 w-6 text-primary-600" />
+          </h2>
+          <p className="text-gray-500 mt-2">Nossos produtos mais populares e desejados.</p>
+        </div>
       </div>
 
       {products.length === 0 ? (
